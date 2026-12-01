@@ -1,67 +1,51 @@
-# Windows Brute Force Attack Detection & Investigation
+# Windows Brute Force Detection & Investigation
 
 ## Project Overview
+This project demonstrates a basic Security Operations Center (SOC) investigation of repeated failed login attempts on a Windows 11 virtual machine.
 
-This project demonstrates a controlled simulation and investigation of repeated failed Windows login attempts using Windows Security Event Logs and PowerShell.
-
-The objective was to identify suspicious authentication activity, examine relevant security events, and practise basic SOC investigation techniques.
+The objective was to identify suspicious authentication activity using Windows Security Event Logs and PowerShell.
 
 ## Lab Environment
+- Operating System: Windows 11 VM
+- Virtualization: VMware Workstation
+- Tools: Windows Event Viewer and PowerShell
+- Test Account: Agent1
 
-- Operating System: Windows 11 Virtual Machine
-- Tool: Windows Event Viewer
-- Scripting: PowerShell
-- Log Source: Windows Security Logs
-
-## Event IDs Investigated
-
-| Event ID | Description |
-|---|---|
-| 4625 | Failed login attempt |
-| 4624 | Successful login |
-
-## Practical Investigation
-
-1. Enabled Windows logon auditing.
-2. Generated controlled failed login attempts against a test account named Agent1.
-3. Examined Event ID 4625 in Windows Event Viewer.
-4. Investigated a successful login using Event ID 4624.
-5. Used PowerShell to extract account names, timestamps, source IP addresses, and logon types.
-6. Created a detection script to identify accounts with at least five failed login events among the latest 500 events.
+## Security Event IDs Investigated
+- **4625:** Failed logon
+- **4624:** Successful logon
 
 ## Investigation Findings
 
-- Test account: Agent1
-- Failed login events detected by the script: 11
-- Event ID: 4625
-- Logon Type: 2 (Interactive)
-- Source IP observed: 127.0.0.1 (local machine)
-- A later successful Agent1 login was also observed.
+| Parameter | Observation |
+|---|---|
+| Account | Agent1 |
+| Failed login events detected | 11 |
+| Failed event ID | 4625 |
+| Successful event ID | 4624 |
+| Logon Type | 2 - Interactive |
+| Source IP observed | 127.0.0.1 |
 
-The repeated failures are consistent with password-guessing behaviour in this controlled local simulation. They do not establish an external attack.
+A successful login for Agent1 was also observed at approximately 17:02:20.
 
-## Detection Script
+## Detection Method
+A PowerShell script was created to:
+- Retrieve Windows Security Event ID 4625.
+- Extract account names, source IP addresses and logon types.
+- Group failed login events by account.
+- Flag accounts with five or more failures among the latest 500 events.
 
-`Scripts/detect-failed-logins.ps1`
+## Analysis
+Multiple failed login attempts against the same account are consistent with password-guessing behaviour.
 
-The script extracts failed authentication event details and groups events by account. It flags accounts with five or more failures.
+The activity was generated through a controlled local lab simulation. The observed address 127.0.0.1 is a loopback address. This investigation does not establish an external attack.
 
-**Limitation:** This basic script does not yet correlate events by source IP or a defined time window.
-
-## Skills Demonstrated
-
-- Windows Security Event Log Analysis
-- Event IDs 4624 and 4625
-- PowerShell scripting
-- Authentication monitoring
-- Basic suspicious activity detection
-- SOC investigation and documentation
-
-## Project Outcome
-
-Completed as a hands-on project during my SOC Analyst learning journey to develop foundational skills in Windows security monitoring and incident investigation.
-
-
+## Recommendations
+- Monitor repeated failed authentication attempts.
+- Correlate failed and successful login events.
+- Investigate unusual source addresses.
+- Apply account lockout policies.
+- Enable multi-factor authentication where possible.
 
 ## Project Files
 
@@ -86,3 +70,11 @@ SOC-Brute-Force-Detection/
     └── Incident-Report.md
 ```
 
+## Learning Outcomes
+- Windows Security Event Log analysis
+- Authentication monitoring
+- PowerShell scripting
+- Basic brute-force detection concepts
+- SOC investigation documentation
+
+**Note:** This is a beginner-level controlled lab project for educational purposes, not a production detection system.

@@ -70,7 +70,6 @@ Completed as a hands-on project during my SOC Analyst learning journey to develo
 
 ## Project Structure
 
-```text
 SOC-Brute-Force-Detection/
 ├── README.md
 ├── Scripts/
@@ -83,5 +82,5 @@ SOC-Brute-Force-Detection/
 │   └── 05-powershell-analysis-and-detection.png
 └── Investigation/
     └── Incident-Report.md
-```
+
 

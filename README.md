@@ -7,9 +7,10 @@ This project demonstrates a basic Windows Security Monitoring Lab using Sysmon a
 The objective is to understand how Windows generates security events and how a SOC Analyst can monitor, identify, and investigate suspicious activities.
 
 ## Tools Used
-- Windows 11
+- Windows 11 in VM
 - Sysmon (System Monitor)
 - Windows Event Viewer
+- PowerShell
 
 
 ## Skills Demonstrated

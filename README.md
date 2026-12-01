@@ -16,15 +16,13 @@ The objective is to understand how Windows generates security events and how a S
 - Windows Event Log Analysis
 - Security Event Monitoring
 - Basic Threat Detection
-- Sysmon Configuration
 - Log Investigation
 - SOC Fundamentals
 
 ## Lab Setup
-1. Installed and configured Sysmon on Windows.
-2. Generated Windows security events.
-3. Accessed logs through Event Viewer.
-4. Practiced identifying and reviewing security-related activities.
+1. Generated Windows security events.
+2. Accessed logs through Event Viewer.
+3. Practiced identifying and reviewing security-related activities.
 
 ## Learning Outcomes
 - Understanding Windows security logs.

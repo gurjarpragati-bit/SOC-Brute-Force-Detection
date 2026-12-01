@@ -86,9 +86,3 @@ SOC-Brute-Force-Detection/
     └── Incident-Report.md
 ```
 
-│   ├── 04-agent1-login-details.png
-│   └── 05-powershell-analysis-and-detection.png
-└── Investigation/
-    └── Incident-Report.md
-''''
-

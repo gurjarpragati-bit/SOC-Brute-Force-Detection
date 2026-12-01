@@ -68,6 +68,8 @@ Completed as a hands-on project during my SOC Analyst learning journey to develo
 - [Incident Investigation Report](Investigation/Incident-Report.md)
 - [Screenshots and Evidence](Screenshots/)
 
+ text
+ ''''
 ## Project Structure
 
 SOC-Brute-Force-Detection/
@@ -82,5 +84,5 @@ SOC-Brute-Force-Detection/
 │   └── 05-powershell-analysis-and-detection.png
 └── Investigation/
     └── Incident-Report.md
-
+''''
 

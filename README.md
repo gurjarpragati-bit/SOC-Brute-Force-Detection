@@ -62,16 +62,16 @@ The script extracts failed authentication event details and groups events by acc
 Completed as a hands-on project during my SOC Analyst learning journey to develop foundational skills in Windows security monitoring and incident investigation.
 
 
+
 ## Project Files
 
 - [PowerShell Detection Script](Scripts/detect-failed-logins.ps1)
 - [Incident Investigation Report](Investigation/Incident-Report.md)
 - [Screenshots and Evidence](Screenshots/)
 
- text
- ''''
 ## Project Structure
 
+```text
 SOC-Brute-Force-Detection/
 ├── README.md
 ├── Scripts/
@@ -80,6 +80,12 @@ SOC-Brute-Force-Detection/
 │   ├── 01-failed-login-events.png
 │   ├── 02-successful-login-event.png
 │   ├── 03-failed-login-details.png
+│   ├── 04-agent1-login-details.png
+│   └── 05-powershell-analysis-and-detection.png
+└── Investigation/
+    └── Incident-Report.md
+```
+
 │   ├── 04-agent1-login-details.png
 │   └── 05-powershell-analysis-and-detection.png
 └── Investigation/

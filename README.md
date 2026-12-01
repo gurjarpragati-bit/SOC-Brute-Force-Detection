@@ -8,7 +8,6 @@ The objective is to understand how Windows generates security events and how a S
 
 ## Tools Used
 - Windows 11 in VM
-- Sysmon (System Monitor)
 - Windows Event Viewer
 - PowerShell
 
@@ -34,7 +33,4 @@ The objective is to understand how Windows generates security events and how a S
 - Building foundational skills in security monitoring and investigation.
 
 ## Project Status
-Currently in progress. More screenshots, event analysis, and investigation findings will be added.
-
----
 Created as part of my SOC Analyst learning journey.
